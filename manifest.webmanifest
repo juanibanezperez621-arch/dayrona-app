@@ -1,0 +1,31 @@
+{
+  "id": "./",
+  "name": "Pizzería Hamburguesería Dayrona",
+  "short_name": "Dayrona",
+  "description": "Carta con precios, tarjeta de sellos, horario y cómo llegar a Pizzería Hamburguesería Dayrona (Águilas).",
+  "lang": "es-ES",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffc21a",
+  "theme_color": "#141414",
+  "categories": ["food", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "img/captura-inicio.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Inicio: si está abierto, accesos rápidos y oferta del día" },
+    { "src": "img/captura-carta.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "La carta con precios y la barra de tipos de comida" },
+    { "src": "img/captura-sellos.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Tarjeta de sellos de Dayrona" }
+  ],
+  "shortcuts": [
+    { "name": "La carta", "short_name": "Carta", "url": "./index.html#carta", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mis sellos", "short_name": "Sellos", "url": "./index.html#sellos", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "El local", "short_name": "El local", "url": "./index.html#local", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "_fuente": "https://www.pizzeriadayrona.com/realizar-pedido (copiado tal cual el 2026-11-20)",
+  "_notas": {
+    "Pizzas": "Desde 1992 elaboramos nuestras pizzas cada día de manera artesanal. En nuestra cocina siempre huele a masa recién hecha, a queso fundido y a tradición.",
+    "Hamburguesas": "Desde hace más de 30 años, nuestras hamburguesas son un clásico. Carne de pollo fina y sabrosa, en pan de mollete y acompañada de ingredientes frescos y naturales.",
+    "Ensaladas": "Nuestras ensaladas están elaboradas con productos frescos y de temporada, seleccionados la zona y sus alrededores ( dependiendo de la temporada del año ).",
+    "Bocadillos": "Elaborados en pan de mollete y con los mejores ingredientes, hechos con cariño para que disfrutes de un sabor auténtico y casero."
+  },
+  "Pizzas": [
+    ["Pizza Margarita", 9.00, "Tomate, Queso y orégano"],
+    ["Pizza Salami", 10.00, "Tomate, Queso, Salami y orégano"],
+    ["Pizza Jamón York", 10.00, "Tomate, Queso, Jamón York y orégano"],
+    ["Pizza Napolitana", 11.00, "Tomate, Queso, Aceitunas, Alcaparras, Anchoas y orégano"],
+    ["Pizza Mixta", 11.00, "Tomate, Queso, Salami, Jamón York y orégano"],
+    ["Pizza Sencilla", 11.25, "Tomate, Queso, Cebolla, Bacon, Aceitunas y orégano"],
+    ["Pizza Pescadora", 11.50, "Tomate, Queso, Atún, Cebolla, Aceitunas y orégano"],
+    ["Pizza Picante", 10.50, "Tomate, Queso, Jamón York, Guindillas y orégano"],
+    ["Pizza Roquefort", 11.25, "Tomate, Queso, Roquefort (Queso Azul), Cebolla y orégano"],
+    ["Pizza Tropical", 11.00, "Tomate, Queso, Jamón York, Piña y orégano"],
+    ["Pizza Vegetal", 11.40, "Tomate, queso, champiñones, alcachofas, maíz, aceitunas y espárragos"],
+    ["Pizza Estrella", 13.00, "Tomate, queso, queso roquefort, champiñones, gambas, alcachofas, cebolla y orégano"],
+    ["Pizza Dayrona", 13.00, "Tomate, queso, carne picada, bacon, alcaparras y orégano"],
+    ["Pizza Suprema", 12.00, "Tomate, queso, queso roquefort, jamón serrano, cebolla y orégano"],
+    ["Pizza Serranía", 11.00, "Tomate, queso, jamón serrano y orégano"],
+    ["Pizza Mimosa", 12.50, "Tomate, queso, jamón york, champiñones, alcachofas, aceitunas, huevo y orégano"],
+    ["Pizza 4 Estaciones", 11.90, "Tomate, queso, salami, champiñones, jamón york, aceitunas, alcaparras, anchoas y orégano"],
+    ["Pizza 4 Quesos", 11.50, "Tomate , 4 quesos y orégano"],
+    ["Pizza Aguileña", 9.50, "Tomate, queso, tomate natural y orégano"],
+    ["Pizza Barbacoa", 13.00, "Tomate, queso, carne picada, cebolla, bacon, salsa barbacoa y orégano"],
+    ["Pizza Bucaneros", 13.50, "Tomate, queso, atún, calamares, gambas, cebolla y orégano"],
+    ["Pizza Carbonara", 10.00, "Nata, queso, bacon y orégano"],
+    ["Pizza Fantasía", 11.80, "Tomate, queso, jamón york, alcachofas, anchoas y orégano"],
+    ["Pizza Frutos del Mar", 13.00, "Tomate, queso, calamares, gambas, ajo picado y orégano"],
+    ["Pizza Mallorquina", 11.30, "Tomate, queso, sobrasada de Mallorca, cebolla y orégano"],
+    ["Pizza Nórdica", 13.00, "Tomate, queso, salmón ahumado, cebolla y orégano"],
+    ["Pizza Delicia", 11.50, "Tomate, queso, champiñones, aceitunas, bacón y orégano"],
+    ["Pizza Burguer", 11.00, "Tomate, queso, hamburguesa, huevo y orégano"],
+    ["Pizza Frankfurt", 11.30, "Tomate, queso, jamón york, frankfurt, huevo y orégano"],
+    ["Pizza Explosiva", 11.30, "Tomate, queso, chorizo picante, bacon, guindilla y orégano"],
+    ["Pizza Gustosa", 13.80, "Tomate, queso, queso roquefort, calamares, gambas, anchoas y orégano"],
+    ["Pizza Oceánica", 13.50, "Tomate, queso, atún, salmón ahumado, cebolla y orégano"],
+    ["pizza Carnavaleña", 11.50, "Tomate, Nata, Queso, Champiñón, Bacon y orégano"]
+  ],
+  "Hamburguesas": [
+    ["Hamburguesa Especial", 8.50, "Mahonesa, jamón york, queso, cebolla, tomate, lechuga, zanahoria y huevo cocido"],
+    ["Hamburguesa Normal", 5.00, "Cebolla, lechuga y tomate."],
+    ["Hamburguesa Picante", 7.50, "Mahonesa, jamón york, queso, ajo picado, cebolla, tomate y lechuga."],
+    ["Hamburguesa Americana", 7.50, "Queso, bacon y lechuga"],
+    ["Hamburguesa sola", 3.00, "Pan y hamburguesa"]
+  ],
+  "Ensaladas": [
+    ["Ensalada Mixta", 8.00, "Lechuga, Cebolla, Atún, Tomate, Aceitunas, Huevo Cocido y Alcaparras"],
+    ["Ensalada Fantasía", 10.00, "Lechuga, Zanahoría, Atún, Tomate, Huevo, Aceitunas, Maíz, Jamón York y Queso"],
+    ["Ensalada Primavera", 10.00, "Lechuga, Zanahoria, Maiz, Jamon York y queso, TODO MEZCLADO con mahonesa, huevo cocido y aceitunas"],
+    ["Ración de Salsa Rosa", 0.80, "Ración extra para tu ensalada"],
+    ["Ensalada Brotes Verdes", 11.00, "Brotes verdes, tomates cherry, frutos secos, escamas de queso, queso burrata y vinagre balsámico"]
+  ],
+  "Sándwiches": [
+    ["Sándwich Vegetal", 6.00, "Mahonesa, tomate, lechuga, zanahoria y huevo cocido"],
+    ["Sándwich", 3.50, "Mantequilla, jamón york y queso"],
+    ["Sándwich de Salmón", 5.50, "Mantequilla, queso y salmón ahumado"],
+    ["Sándwich Dayrona", 7.50, "Mahonesa, jamón york, queso, tomate, lechuga, zanahoria, huevo cocido y espárragos"],
+    ["Sándwich Mediterráneo", 9.90, "Mahonesa, queso, salmón, anchoas, atún, tomate, lechuga y huevo cocido"]
+  ],
+  "Bocadillos": [
+    ["Bocadillo de Frankfurt", 4.00, "Pan y Frankfurt"],
+    ["Bocadillo de Sobrasada con Queso", 5.00, "Sobrasada mallorquina y queso"],
+    ["Bocadillo Sabrosón", 6.00, "Tomate restregado , aceite de ajo y jamón york"],
+    ["Bocadillo Catalán", 7.00, "Tomate restregado, aceite y jamón serrano"],
+    ["Bocadillo Frankfurt Especial", 7.00, "Mahonesa o tomate restregado, jamón york, queso, tomate y lechuga."],
+    ["Bocadillo Lomo Especial", 8.00, "Lomo adobado, mahonesa, jamón york, queso, tomate, lechuga y espárragos"],
+    ["Bocata Estival", 7.20, "Mahonesa, atún, queso, tomate, lechuga y huevo cocido."]
+  ],
+  "Bebidas": [
+    ["Coca-Cola", 1.50, ""],
+    ["Coca-Cola Zero", 1.50, ""],
+    ["Fanta de Naranja", 1.50, ""],
+    ["Fanta de Limón", 1.50, ""],
+    ["Nestea", 1.50, ""],
+    ["Aquarius", 1.50, ""],
+    ["7up", 1.50, ""],
+    ["Botellín de agua (0,5 litro)", 1.00, ""],
+    ["Botellín de Agua con Gas", 1.50, ""],
+    ["Casera (0,5 litro)", 1.50, ""],
+    ["Botella de agua (1,5 litros)", 1.75, ""],
+    ["Cerveza Estrella de Levante", 2.00, "Bote de cerveza Estrella de Levante"],
+    ["Cerveza Mahou sin alcohol 0'0 tostada", 1.90, "Bote de cerveza Mahou sin alcohol 0'0 tostada"]
+  ],
+  "Postres": [
+    ["Tarrito helado de café asiático", 4.00, ""],
+    ["Copa Brasil", 2.50, ""],
+    ["Copa de turrón", 3.50, ""]
+  ]
+}
