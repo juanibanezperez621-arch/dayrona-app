@@ -53,29 +53,26 @@ function nuevoCodigo(n){var c;do{c="";for(var i=0;i<n;i++)c+=numAzar(10);}while(
 function nuevaRecuperacion(){var L="ABCDEFGHJKMNPQRSTUVWXYZ23456789",r="";for(var i=0;i<12;i++){if(i&&i%4===0)r+="-";r+=L[numAzar(L.length)];}return r;}
 
 /* ===== Datos (prototipo: solo en este navegador) ===== */
-var KEY="dayrona-v2",TOTAL=10,MIN=60000,DIA=86400000,INACT_EMP=15*MIN,INACT_ROC=5*MIN;
+var KEY="dayrona-v3",TOTAL=10,MIN=60000,DIA=86400000,INACT_EMP=15*MIN,INACT_ROC=5*MIN;
 var WEB=!!window.DAYRONA_WEB,APP=document.documentElement.dataset.app||"";
 function enlaceApp(a){return WEB?new URL("../"+a+"/",APP?location.href:new URL("x/",location.href)).href:"https://claude.ai/artifact/BRmjSwNzc124cnX1CYHeUW#"+a;}
 function instalada(){return matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;}
 function inicial(){var n=Date.now();return{
   rocio:null,recuperar:null,
-  premio:"1 pizza mediana gratis",premioOk:false,
-  negocio:{titular:"María del Rocío Navarro Gálvez",nif:"",domicilio:"",email:"info@pizzeriadayrona.com",servidor:""},
-  empleados:{},clientes:{
-    ej1:{id:"ej1",nombre:"Marta (ejemplo)",email:"marta@ejemplo.es",clave:null,sellos:[n-12*DIA,n-6*DIA,n-2*DIA],premios:0,alta:n-20*DIA},
-    ej2:{id:"ej2",nombre:"Javi (ejemplo)",email:"javi@ejemplo.es",clave:null,sellos:[27,24,21,18,15,12,9,6,3].map(function(d){return n-d*DIA;}),premios:1,alta:n-60*DIA}},
+  premio:"",
+  negocio:{titular:"",nif:"",domicilio:"",email:"",servidor:""},
+  empleados:{},clientes:{},
   registro:[],fallos:{},cookies:null,visitas:{},emailRec:"",sesCli:null,sesEmp:null,instVisto:{}};}
 var S=inicial();
 function leer(){try{var p=JSON.parse(localStorage.getItem(KEY)||"null");if(p&&p.clientes&&p.empleados)S=p;}catch(e){}}
 function guardar(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 leer();
-/* Versiones anteriores guardaban el código de sellos a la vista: se protege y se borra */
-Object.values(S.empleados).forEach(function(e){if(e.sello){var c=e.sello;delete e.sello;delete e.h;guardarClave(c).then(function(k){e.cod=k;guardar();});}});delete S.codSellos;delete S.cadaSello;delete S.salEmp;
-try{localStorage.removeItem("dayrona-apps-v1");localStorage.removeItem("dayrona-sellos-v1");}catch(e){}
+try{localStorage.removeItem("dayrona-apps-v1");localStorage.removeItem("dayrona-sellos-v1");localStorage.removeItem("dayrona-v2");}catch(e){}
 /* Si está abierta en dos pestañas, las dos trabajan con los mismos datos */
 window.addEventListener("storage",function(e){if(e.key===KEY){leer();if(!modalOn)pintar();}});
 
 /* ===== Utilidades ===== */
+function elPremio(){return S.premio?esc(S.premio):"premio por decidir";}
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 var fF=new Intl.DateTimeFormat("es-ES",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
@@ -163,7 +160,7 @@ function vClientes(){
     :form("entrar",campo("e-mail","Email","email",'autocomplete="email" inputmode="email" value="'+esc(S.cookies&&S.cookies.pref?S.emailRec:"")+'"')+campo("e-pw","Contraseña","password",'autocomplete="current-password"')+VER,"Iniciar sesión")+'<button class="btn linea" data-a="registro">Hazte socio, es gratis</button><button class="txt" style="text-align:center" data-a="olvide">He olvidado mi contraseña</button>')+pie()+"</main>";
   var n=c.sellos.length,f=TOTAL-n,h;
   if(tab.c==="tarjeta")h=""
-    +'<section class="card">'+pizza(n,nuevoSello)+'<p class="cuenta">'+n+"<small>/"+TOTAL+'</small></p><p style="text-align:center">'+(f<=0?"<b>¡Pizza completa!</b> Pide tu premio: <b>"+esc(S.premio)+"</b>.":"Te "+(f===1?"falta":"faltan")+" <b>"+plural(f,"sello","sellos")+"</b> para tu premio: <b>"+esc(S.premio)+"</b>.")+'</p></section><section class="card"><div class="socio"><div class="qr" id="qrc"></div><div><h2>'+esc(c.nombre)+'</h2><p class="muted">Enseña esta pantalla al pagar o di tu nombre, y te ponemos el sello.</p></div></div></section>';
+    +'<section class="card">'+pizza(n,nuevoSello)+'<p class="cuenta">'+n+"<small>/"+TOTAL+'</small></p><p style="text-align:center">'+(f<=0?"<b>¡Pizza completa!</b> Pide tu premio: <b>"+elPremio()+"</b>.":"Te "+(f===1?"falta":"faltan")+" <b>"+plural(f,"sello","sellos")+"</b> para tu premio: <b>"+elPremio()+"</b>.")+'</p></section><section class="card"><div class="socio"><div class="qr" id="qrc"></div><div><h2>'+esc(c.nombre)+'</h2><p class="muted">Enseña esta pantalla al pagar o di tu nombre, y te ponemos el sello.</p></div></div></section>';
   else if(tab.c==="local"){var a=abierto();h='<section class="card"><div class="row"><h2>Horario</h2><span class="chip '+(a?"si":"no")+'">'+(a?"Abierto ahora":"Cerrado ahora")+'</span></div><div class="lista"><div class="row"><span>De jueves a martes</span><b>19:00 – 00:00</b></div><div class="row"><span>Miércoles</span><b>Cerrado</b></div></div></section><section class="card"><h2>Dónde estamos</h2><p>Calle Alfonso Ortega Carmona, 2<br>30880 Águilas (Murcia)</p><a class="btn oscuro" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=37.407418,-1.576622">Cómo llegar</a><a class="btn" target="_blank" rel="noopener" href="https://pizzeriadayrona.com/realizar-pedido">Pedir en la web</a><a class="btn linea" href="tel:+34968448596">Llamar al 968 448 596</a></section>';}
   else h='<section class="card"><h2>Mi cuenta</h2><div class="lista"><div class="row"><span>Nombre</span><b>'+esc(c.nombre)+'</b></div><div class="row"><span>Email</span><b style="overflow-wrap:anywhere;text-align:right">'+esc(c.email)+'</b></div><div class="row"><span>Premios recibidos</span><b>'+c.premios+'</b></div></div><button class="btn solo-web" data-a="instalar:clientes">Instalar en mi móvil</button><button class="btn linea" data-a="cambiar-pw">Cambiar contraseña</button><button class="btn linea" data-a="salir-cli">Cerrar sesión</button><button class="btn rojo" data-a="borrar-cli">Borrar mi cuenta y mis datos</button></section>'+pie();
   return cab("","Dayrona Clientes",{tarjeta:"Tu tarjeta",local:"El local",cuenta:"Mi cuenta"}[tab.c])+'<main class="main">'+h+"</main>"+menu("c",[["tarjeta","Tarjeta"],["local","El local"],["cuenta","Mi cuenta"]]);}
@@ -177,19 +174,19 @@ function vEmpleados(){
   if(empInst&&!instalada())return vInstalar("empleados","inst-fin");
   var c=fichaId&&S.clientes[fichaId];
   if(c){var n=c.sellos.length,u=S.registro[0],puede=u&&u.que==="sello"&&u.quien===e.nombre&&u.cid===c.id&&Date.now()-u.t<2*MIN;
-    return cab("emp","Dayrona Empleados",esc(c.nombre),'<button class="txt" data-a="ficha:">Volver a la lista</button>')+'<main class="main"><section class="card">'+pizza(n,nuevoSello)+'<p class="cuenta">'+n+"<small>/"+TOTAL+"</small></p>"+(n>=TOTAL?'<p style="text-align:center">Entrega: <b>'+esc(S.premio)+'</b></p><button class="btn" data-a="pedir:premio">Dar el premio</button>':'<button class="btn" data-a="pedir:sello">Poner un sello</button>')+(puede?'<button class="btn linea" data-a="deshacer">Deshacer el último sello</button>':"")+"</section></main>";}
+    return cab("emp","Dayrona Empleados",esc(c.nombre),'<button class="txt" data-a="ficha:">Volver a la lista</button>')+'<main class="main"><section class="card">'+pizza(n,nuevoSello)+'<p class="cuenta">'+n+"<small>/"+TOTAL+"</small></p>"+(n>=TOTAL?'<p style="text-align:center">Entrega: <b>'+elPremio()+'</b></p><button class="btn" data-a="pedir:premio">Dar el premio</button>':'<button class="btn" data-a="pedir:sello">Poner un sello</button>')+(puede?'<button class="btn linea" data-a="deshacer">Deshacer el último sello</button>':"")+"</section></main>";}
   var hoy=new Date().setHours(0,0,0,0),M=S.registro.filter(function(x){return x.quien===e.nombre&&(x.que==="sello"||x.que==="premio");}),h,
     listos=Object.values(S.clientes).filter(function(c){return c.sellos.length>=TOTAL;});
   function mov(l,vacio){return '<div class="lista">'+(l.map(function(x){return '<div class="row"><span><b>'+esc(x.sobre)+'</b><br><span class="muted">'+fF.format(x.t)+'</span></span><span class="chip '+(x.que==="premio"?"si":"")+'">'+(x.que==="premio"?"Premio":"Sello")+"</span></div>";}).join("")||'<p class="muted">'+vacio+"</p>")+"</div>";}
   if(tab.e==="inicio")h='<button class="btn gordo" data-tab="e:clientes">Poner un sello</button>'
     +'<section class="card"><div class="cifras dos"><div><b>'+M.filter(function(x){return x.que==="sello"&&x.t>=hoy;}).length+"</b><span>sellos tuyos hoy</span></div><div><b>"+M.filter(function(x){return x.que==="premio"&&x.t>=hoy;}).length+'</b><span>premios dados hoy</span></div></div></section>'
     +(listos.length?'<section class="card"><h2>Tienen premio pendiente</h2><div class="lista">'+listos.map(function(c){return '<button class="row" data-a="ficha:'+esc(c.id)+'"><b>'+esc(c.nombre)+'</b><span class="chip si">Dar premio</span></button>';}).join("")+"</div></section>":"")
-    +'<section class="card"><h2>Lo que se regala</h2><p>'+esc(S.premio)+" al llegar a "+TOTAL+" sellos.</p></section>"+(instalada()?"":'<button class="txt" style="text-align:center" data-a="instalar:empleados">Instalar en este móvil</button>');
+    +'<section class="card"><h2>Lo que se regala</h2><p>'+(S.premio?esc(S.premio)+" al llegar a "+TOTAL+" sellos.":"Rocío todavía no ha elegido el premio.")+"</p></section>"+(instalada()?"":'<button class="txt" style="text-align:center" data-a="instalar:empleados">Instalar en este móvil</button>');
   else if(tab.e==="clientes")h='<section class="card">'+campo("buscar","Busca al cliente por su nombre o email","search",'autocomplete="off" value="'+esc(buscar)+'"')+'<div class="lista" id="lista">'+listaCli("ficha")+"</div></section>";
   else h='<section class="card">'+mov(M.slice(0,30),"Aquí verás los sellos que vayas poniendo.")+"</section>";
   return cab("emp","Dayrona Empleados",{inicio:"Hola, "+esc(e.nombre),clientes:"Poner un sello",mios:"Mis sellos"}[tab.e],sal)+'<main class="main">'+h+"</main>"+menu("e",[["inicio","Inicio"],["clientes","Poner sello"],["mios","Mis sellos"]]);}
 function listaCli(acc){var q=sinTildes(buscar.trim()),l=Object.values(S.clientes).filter(function(c){return !q||sinTildes(c.nombre).indexOf(q)>=0||c.email.indexOf(q)>=0;}).sort(function(a,b){return a.nombre.localeCompare(b.nombre,"es");});
-  return l.slice(0,30).map(function(c){return '<button class="row" data-a="'+acc+":"+esc(c.id)+'"><span><b>'+esc(c.nombre)+'</b><br><span class="muted">'+esc(tapar(c.email))+'</span></span><span class="num">'+c.sellos.length+"/"+TOTAL+"</span></button>";}).join("")||'<p class="muted">Ningún cliente coincide. Comprueba que se ha hecho socio.</p>';}
+  return l.slice(0,30).map(function(c){return '<button class="row" data-a="'+acc+":"+esc(c.id)+'"><span><b>'+esc(c.nombre)+'</b><br><span class="muted">'+esc(tapar(c.email))+'</span></span><span class="num">'+c.sellos.length+"/"+TOTAL+"</span></button>";}).join("")||'<p class="muted">'+(q?"Ningún cliente coincide. Comprueba que se ha hecho socio.":"Todavía no hay ningún socio.")+'</p>';}
 
 /* ----- Rocío ----- */
 function vRocio(){
@@ -199,15 +196,15 @@ function vRocio(){
     ?form("roc-rec",campo("rec","Código de recuperación","text",'autocomplete="off" autocapitalize="characters" maxlength="14"',"El que apuntaste al empezar, con letras y números.")+codigo("n1","Tu código nuevo",10,"De 6 a 10 números.")+codigo("n2","Repítelo",10),"Cambiar y entrar"):form("roc-entrar",codigo("r-cod","Tu código",10)+VER,"Entrar"))
     +'<button class="txt" style="text-align:center" data-a="olvido">'+(olvido?"Volver":"He olvidado mi código")+"</button></main>";
   var h="",E=Object.values(S.empleados),C=Object.values(S.clientes);
-  if(tab.r==="resumen"){var hoy=new Date().setHours(0,0,0,0),P=[["emp","Da de alta a tu primer empleado",E.length>0,"empleados"],["pre","Confirma el premio",S.premioOk,"ajustes"],["neg","Completa los datos del negocio",!!(S.negocio.nif&&S.negocio.domicilio&&S.negocio.email),"ajustes"]];
+  if(tab.r==="resumen"){var hoy=new Date().setHours(0,0,0,0),P=[["emp","Da de alta a tu primer empleado",E.length>0,"empleados"],["pre","Elige el premio",!!S.premio,"ajustes"],["neg","Completa los datos del negocio",!!(S.negocio.titular&&S.negocio.nif&&S.negocio.domicilio&&S.negocio.email),"ajustes"]];
     if(P.some(function(p){return !p[2];}))h+='<section class="card"><h2>Para empezar</h2><ul class="hecho">'+P.map(function(p){return '<li class="'+(p[2]?"ok":"")+'"><button data-tab="r:'+p[3]+'"><i>'+(p[2]?"✓":"")+"</i><span>"+p[1]+"</span></button></li>";}).join("")+"</ul></section>";
     var v=Object.keys(S.visitas).filter(function(d){return Date.now()-new Date(d)<7*DIA;}).reduce(function(s,d){return s+S.visitas[d];},0);
     h+='<section class="card"><div class="cifras"><div><b>'+C.length+"</b><span>socios</span></div><div><b>"+S.registro.filter(function(r){return r.que==="sello"&&r.t>=hoy;}).length+"</b><span>sellos hoy</span></div><div><b>"+C.reduce(function(s,c){return s+c.premios;},0)+"</b><span>premios dados</span></div></div>"+(v?'<p class="muted" style="text-align:center">Clientes se ha abierto '+plural(v,"vez","veces")+" en 7 días.</p>":"")+'</section><section class="card"><h2>Últimos movimientos</h2><div class="lista">'+(S.registro.slice(0,25).map(function(r){return '<div><b>'+esc({sello:"Sello",premio:"Premio entregado",bloqueo:"Acceso bloqueado por fallos",deshacer:"Sello deshecho",quitar:"Sello quitado",alta:"Empleado dado de alta",codigo:"Código cambiado",baja:"Empleado quitado"}[r.que]||r.que)+"</b>"+(r.sobre?" · "+esc(r.sobre):"")+'<br><span class="muted">'+fF.format(r.t)+(r.quien?" · "+esc(r.quien):"")+"</span></div>";}).join("")||'<p class="muted">Aquí verás quién pone cada sello y cuándo.</p>')+"</div></section>";}
   else if(tab.r==="empleados")h=form("emp-alta","<h2>Dar de alta</h2>"+campo("x-nom","Nombre del empleado","text",'autocomplete="off" maxlength="30"')+'<p class="muted">Podrá entrar en Dayrona Empleados sin código, tocando su nombre. Para poner sellos se le crea un código personal, que le das tú.</p>',"Dar de alta")
     +'<section class="card"><h2>Tu equipo</h2><div class="lista">'+(E.map(function(e){return '<div><div class="row"><b>'+esc(e.nombre)+'</b><span class="chip '+(e.activo?"si":"no")+'">'+(e.activo?(e.ultimo?"Activo":"Sin estrenar"):"Desactivado")+'</span></div><p class="muted">'+(e.ultimo?"Última entrada: "+fF.format(e.ultimo):"Todavía no ha entrado")+'</p><div style="display:flex;flex-wrap:wrap;gap:0 18px"><button class="txt" data-a="emp-cod:'+e.id+'">Código nuevo</button><button class="txt" data-a="emp-onoff:'+e.id+'">'+(e.activo?"Desactivar":"Activar")+'</button><button class="txt" style="color:var(--mal)" data-a="emp-del:'+e.id+'">Quitar</button></div></div>';}).join("")||'<p class="muted">Aún no hay nadie. Da de alta al primero arriba.</p>')+"</div></section>";
   else if(tab.r==="clientes")h='<section class="card">'+campo("buscar","Buscar socio","search",'autocomplete="off" value="'+esc(buscar)+'"')+'<div class="lista" id="lista">'+listaCli("rcli")+"</div></section>";
-  else{var N=S.negocio;h=form("premio","<h2>Premio</h2>"+campo("pr","Qué regalas con 10 sellos","text",'maxlength="60" value="'+esc(S.premio)+'"'),S.premioOk?"Guardar premio":"Confirmar premio")
-    +'<section class="card cartel"><p class="marca">Dayrona</p><p style="font-weight:600;color:var(--negro)">Escanea, hazte socio y llévate:<br>'+esc(S.premio)+'</p><div class="qr" id="qrp"></div></section><p class="nota">Cartel para mesas y barra. Al escanearlo se abre Dayrona Clientes para instalarla.</p>'
+  else{var N=S.negocio;h=form("premio","<h2>Premio</h2>"+campo("pr","Qué regalas con 10 sellos","text",'maxlength="60" value="'+esc(S.premio)+'"'),"Guardar premio")
+    +'<section class="card cartel"><p class="marca">Dayrona</p><p style="font-weight:600;color:var(--negro)">Escanea, hazte socio y llévate:<br>'+elPremio()+'</p><div class="qr" id="qrp"></div></section><p class="nota">Cartel para mesas y barra. Al escanearlo se abre Dayrona Clientes para instalarla.</p>'
     +form("roc-cambiar","<h2>Cambiar mi código</h2>"+codigo("r0","Código actual",10)+codigo("n1","Código nuevo",10,"De 6 a 10 números.")+codigo("n2","Repítelo",10)+VER,"Cambiar mi código")
     +form("negocio",'<h2>Datos del negocio</h2><p class="muted">Salen en el aviso legal y en la política de privacidad.</p>'+campo("g-tit","Titular","text",'maxlength="80" value="'+esc(N.titular)+'"')+campo("g-nif","NIF","text",'maxlength="12" value="'+esc(N.nif)+'"')+campo("g-dom","Dirección del titular","text",'maxlength="120" value="'+esc(N.domicilio)+'"')+campo("g-mail","Email de contacto","email",'maxlength="120" value="'+esc(N.email)+'"'),"Guardar datos")
     +'<section class="card"><h2>Empezar de cero</h2><p class="muted">Borra socios, empleados y códigos de este navegador.</p><button class="btn rojo" data-a="todo-cero">Borrar todo</button></section>';}
@@ -252,10 +249,10 @@ var F={
  alta:async function(){var n=v("a-nom").trim(),m=v("a-mail").trim().toLowerCase(),p=v("a-pw");
   if(!n)return "Escribe tu nombre.";if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))return "Revisa el email, parece incompleto.";if(p.length<8)return "La contraseña necesita al menos 8 caracteres.";if(sinTildes(p)===m||/^(.)\1+$/.test(p)||/^(12345678|contrasena|password)/.test(sinTildes(p)))return "Esa contraseña es muy fácil de adivinar. Elige otra.";
   if(!$("a-ok").checked)return "Marca la casilla para confirmar tu edad y la política de privacidad.";if(Object.values(S.clientes).some(function(c){return c.email===m;}))return "Ya hay una tarjeta con ese email. Inicia sesión.";
-  var id=hex(azar(8)),k=await guardarClave(p);S.clientes[id]={id:id,nombre:n,email:m,clave:k,sellos:[],premios:0,alta:Date.now()};S.sesCli=id;if(S.cookies&&S.cookies.pref)S.emailRec=m;registro=false;tab.c="tarjeta";guardar();pintar();aviso("Tu tarjeta está lista");},
+  var id=hex(azar(8)),k=await guardarClave(p);S.clientes[id]={id:id,nombre:n,email:m,clave:k,sellos:[],premios:0,alta:Date.now()};S.sesCli=id;if(S.cookies&&S.cookies.pref)S.emailRec=m;registro=false;tab.c="tarjeta";guardar();pintar();window.scrollTo(0,0);aviso("Tu tarjeta está lista");},
  entrar:async function(){var m=v("e-mail").trim().toLowerCase(),p=v("e-pw"),b=bloqueo("cli");if(b)return textoBloqueo(b);if(!m||!p)return "Escribe tu email y tu contraseña.";
   var c=Object.values(S.clientes).find(function(c){return c.email===m;}),ok=await esClave(p,c&&c.clave||{s:"x",h:""});if(!ok)return fallo("cli","El email o la contraseña no son correctos.","Clientes");
-  acierto("cli");S.sesCli=c.id;if(S.cookies&&S.cookies.pref)S.emailRec=m;tab.c="tarjeta";guardar();pintar();},
+  acierto("cli");S.sesCli=c.id;if(S.cookies&&S.cookies.pref)S.emailRec=m;tab.c="tarjeta";guardar();pintar();window.scrollTo(0,0);},
  pw:async function(){var c=S.clientes[S.sesCli],b=bloqueo("cli");if(b)return textoBloqueo(b);if(!await esClave(v("w0"),c.clave))return fallo("cli","La contraseña actual no es correcta.","Clientes");if(v("w1").length<8)return "La nueva necesita al menos 8 caracteres.";c.clave=await guardarClave(v("w1"));acierto("cli");guardar();cerrar();aviso("Contraseña cambiada");},
  sellar:async function(que){var e=empleado(),b=bloqueo("sel");if(b)return textoBloqueo(b);if(!e){cerrar();return void pintar();}if(!await esClave(v("k"),e.cod))return fallo("sel","Ese no es tu código de sellos.","Sellos de "+e.nombre);acierto("sel");hacer(que);},
  "roc-crear":async function(){if(S.rocio)return void pintar();var e=errCodigo(v("n1"),v("n2"),6,10);if(e)return e;await fijarRocio(v("n1"));},
@@ -264,7 +261,7 @@ var F={
  "roc-cambiar":async function(){if(!esRocio())return void pintar();var b=bloqueo("roc");if(b)return textoBloqueo(b);var e=errCodigo(v("n1"),v("n2"),6,10);if(e)return e;if(!await esClave(v("r0"),S.rocio))return fallo("roc","Tu código actual no es correcto.","Zona de Rocío");await fijarRocio(v("n1"));},
  "emp-alta":async function(){if(!esRocio())return void pintar();var n=v("x-nom").trim();if(!n)return "Escribe el nombre del empleado.";if(Object.values(S.empleados).some(function(e){return sinTildes(e.nombre)===sinTildes(n);}))return "Ya hay alguien con ese nombre. Añade el apellido.";
   var e={id:hex(azar(6)),nombre:n,activo:true,ultimo:0},c=await ponerCodigoEmp(e);S.empleados[e.id]=e;apuntar("alta","Rocío",n);guardar();pintar();mostrarClave("Código de "+esc(n)+" para poner sellos","Dáselo solo a esta persona. No se vuelve a mostrar; si lo pierde, le creas otro.",c);},
- premio:async function(){if(!esRocio())return void pintar();if(!v("pr").trim())return "Escribe el premio.";S.premio=v("pr").trim();S.premioOk=true;guardar();pintar();aviso("Premio guardado");},
+ premio:async function(){if(!esRocio())return void pintar();if(!v("pr").trim())return "Escribe el premio.";S.premio=v("pr").trim();guardar();pintar();aviso("Premio guardado");},
  negocio:async function(){if(!esRocio())return void pintar();var N=S.negocio;N.titular=v("g-tit").trim();N.nif=v("g-nif").trim().toUpperCase();N.domicilio=v("g-dom").trim();N.email=v("g-mail").trim();guardar();pintar();aviso("Datos guardados");}
 };
 document.addEventListener("submit",async function(ev){ev.preventDefault();var f=ev.target,k=(f.dataset.f||"").split(":"),b=f.querySelector(".btn:not([type=button])"),er=f.querySelector(".err");if(!F[k[0]]||b.disabled)return;b.disabled=true;er.textContent="";
